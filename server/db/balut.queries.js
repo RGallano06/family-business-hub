@@ -68,6 +68,19 @@ async function getCurrentPriceHistoryId(productId) {
   return rows[0] ? rows[0].id : null;
 }
 
+async function getPriceHistoryIdForDate(productId, tallyDate) {
+  const [rows] = await pool.query(
+    `SELECT id FROM balut_price_history
+     WHERE product_id = ? AND effective_date <= ?
+     ORDER BY effective_date DESC, id DESC
+     LIMIT 1`,
+    [productId, tallyDate]
+  );
+
+  return rows[0] ? rows[0].id : null;
+}
+
+
 // --- Daily tally ---
 
 async function getTallyForDate(date) {
@@ -97,7 +110,7 @@ async function getMostRecentRemaining(productId, beforeDate) {
 }
 
 async function upsertDailyTally({ productId, tallyDate, yesterdayQty, addedQty, remainingQty }) {
-  const priceHistoryId = await getCurrentPriceHistoryId(productId);
+  const priceHistoryId = await getPriceHistoryIdForDate(productId, tallyDate);
   if (!priceHistoryId) {
     throw new Error(`No price history found for product ${productId} — cannot save tally.`);
   }
@@ -128,6 +141,7 @@ module.exports = {
   createProduct,
   updateProductPrice,
   getCurrentPriceHistoryId,
+  getPriceHistoryIdForDate,
   getTallyForDate,
   getMostRecentRemaining,
   upsertDailyTally
