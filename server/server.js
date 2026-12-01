@@ -41,16 +41,31 @@ app.use(session({
   }
 }));
 
-// --- Static files ---
-// Login page is public. Everything else under /shell, /balut, /sari
-// requires a valid session, enforced below before the static middleware
-// for those specific paths.
-app.use('/login', express.static(path.join(__dirname, '../public/login')));
-app.use(express.static(path.join(__dirname, '../public'), { index: false }));
 
+// --- Static files ---
+
+// Public: Login page and its local assets
+app.use('/login', express.static(path.join(__dirname, '../public/login')));
+
+// Public: PWA manifest
+app.get('/manifest.json', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/manifest.json'));
+});
+
+// Public: Service worker
+app.get('/service-worker.js', (req, res) => {
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.sendFile(path.join(__dirname, '../public/service-worker.js'));
+});
+
+// Public: Icons only
+app.use('/icons', express.static(path.join(__dirname, '../public/icons')));
+
+// Protected: Application pages and their assets
 app.use('/shell', requireAuth, express.static(path.join(__dirname, '../public/shell')));
 app.use('/balut', requireAuth, express.static(path.join(__dirname, '../public/balut')));
 app.use('/sari', requireAuth, express.static(path.join(__dirname, '../public/sari')));
+
 
 // --- API routes ---
 app.use('/api/auth', authRoutes);
