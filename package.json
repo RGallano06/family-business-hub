@@ -1,0 +1,24 @@
+{
+  "name": "family-business-hub",
+  "version": "0.1.0",
+  "description": "Shared hub app for the balut/pastil business and the sari-sari store — separate modules, one login.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "allowScripts": {
+    "bcrypt@5.1.1": true
+  }
+}

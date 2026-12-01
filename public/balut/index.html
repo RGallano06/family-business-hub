@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balut ni Dodong</title>
+  <link rel="stylesheet" href="balut.css" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <header class="app-title">
+    <a href="/shell" class="back-link">&larr; Hub</a>
+    <h1>Balut ni Dodong</h1>
+  </header>
+
+  <nav class="main-nav">
+    <button class="nav-btn active" data-page="daily-tally">Daily Tally</button>
+    <button class="nav-btn" data-page="dashboard">Dashboard</button>
+    <button class="nav-btn" data-page="history">History</button>
+    <button class="nav-btn" data-page="reports">Reports</button>
+  </nav>
+
+  <div class="content-panels">
+    <aside class="info-panel">
+      <h2 id="page-title">Daily Tally</h2>
+      <p id="current-datetime"></p>
+      <div class="quick-summary" id="quick-summary">
+        <p>Loading summary&hellip;</p>
+      </div>
+    </aside>
+
+    <main class="editing-panel">
+
+      <section id="page-daily-tally" class="page active">
+        <div class="tally-date-row">
+          <label>Date
+            <input type="date" id="tally-date" />
+          </label>
+        </div>
+
+        <div class="tally-columns">
+          <div class="tally-column column-egg">
+            <h3>Egg</h3>
+            <div class="product-rows" id="egg-rows"></div>
+            <button class="save-btn" data-category="egg">Save Egg</button>
+          </div>
+
+          <div class="tally-column column-pastil">
+            <h3>Pastil</h3>
+            <div class="product-rows" id="pastil-rows"></div>
+            <button class="save-btn" data-category="pastil">Save Pastil</button>
+          </div>
+
+          <div class="tally-column column-drink">
+            <h3>Drinks</h3>
+            <div class="product-rows" id="drink-rows"></div>
+            <button class="save-btn" data-category="drink">Save Drinks</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-dashboard" class="page">
+        <p>Dashboard — coming soon.</p>
+      </section>
+
+      <section id="page-history" class="page">
+        <p>History — coming soon.</p>
+      </section>
+
+      <section id="page-reports" class="page">
+        <p>Reports — coming soon.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-box">
+      <p id="confirm-message">Are you sure?</p>
+      <div class="modal-actions">
+        <button id="confirm-yes">Yes, Save</button>
+        <button id="confirm-no">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="product-row-template">
+    <div class="product-row" data-product-id="">
+      <span class="product-name"></span>
+      <label>Yesterday <input type="number" class="qty-yesterday" min="0" /></label>
+      <label>Added <input type="number" class="qty-added" min="0" /></label>
+      <label>Remaining <input type="number" class="qty-remaining" min="0" /></label>
+      <span class="qty-sold-display"></span>
+    </div>
+  </template>
+
+  <script src="balut.js"></script>
+</body>
+</html>

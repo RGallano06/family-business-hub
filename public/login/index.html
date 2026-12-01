@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Family Business Hub — Log In</title>
+  <link rel="stylesheet" href="login.css" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Family Business Hub</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Log In</button>
+      <button class="tab-btn" data-tab="register">Register</button>
+    </div>
+
+    <form id="login-form" class="tab-panel active">
+      <label>Username
+        <input type="text" name="username" required autocomplete="username" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="current-password" />
+      </label>
+      <button type="submit">Log In</button>
+      <p class="form-message" id="login-message"></p>
+    </form>
+
+    <form id="register-form" class="tab-panel">
+      <label>Username
+        <input type="text" name="username" required autocomplete="username" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="new-password" />
+      </label>
+      <label>Confirm Password
+        <input type="password" name="confirmPassword" required autocomplete="new-password" />
+      </label>
+      <button type="submit">Register</button>
+      <p class="form-message" id="register-message"></p>
+    </form>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
